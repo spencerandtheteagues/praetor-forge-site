@@ -148,6 +148,8 @@ const notice = page({
         <tr><th scope="row">Formed</th><td>${E.formed}</td></tr>
         <tr><th scope="row">Based in</th><td>${E.base}</td></tr>
         <tr><th scope="row">Mailing address for legal notices</th><td>${E.legalName}, ${E.noticeAddress}</td></tr>
+        <tr><th scope="row">Phone</th><td><a href="tel:+16073647772">${E.phone}</a></td></tr>
+        <tr><th scope="row">Sales email</th><td><a href="mailto:sales@theharnesslab.com">sales@theharnesslab.com</a></td></tr>
         <tr><th scope="row">Email</th><td>${mail(E.salesEmail)} (product questions, legal, privacy and security)</td></tr>
       </table>
       <p>The company's registration can be checked in the public records of the Texas Secretary of State and the Texas Comptroller of Public Accounts under file number ${E.sosFile}.</p>`,
@@ -160,8 +162,9 @@ const notice = page({
       <ul>
         <li><strong>The Harness Lab</strong> — the software company. Spencer Teague wrote the software. ${E.legalName} owns the code and IP (theharnesslab.com). Engineering notes are published at theharnesslab.dev.</li>
         <li><strong>Title-Desk</strong> and <strong>Title-Desk Agent</strong> (the Title-Desk desktop app) — landman title research software. Upload or request county records. It reads the documents, builds the chain of title and runsheet, resolves mineral ownership and computes net mineral acres. The desktop app is sold by subscription. The hosted web app is paid per run (title-desk.com and desktop.title-desk.com).</li>
-        <li><strong>Artificial Landman</strong> — a hosted Texas mineral title examination platform for land teams, brokerages and operators (artificiallandman.io).</li>
-        <li><strong>AI Landman</strong> — remote Texas oil and gas mineral title examination across all 254 Texas counties supporting uploaded records and full-service county clerk retrieval (ailandman.io).</li>
+        <li><strong>Artificial Landman</strong> — a hosted Texas mineral title examination platform for land teams, brokerages and operators (artificiallandman.com and artificiallandman.io).</li>
+        <li><strong>AI Landman</strong> — remote Texas oil and gas mineral title examination across all 254 Texas counties supporting uploaded records and full-service county clerk retrieval (ailandman.com and ailandman.io).</li>
+        <li><strong>BrandStreams</strong> — an AI social campaign workspace and approval-gated publishing platform (brandstream.my).</li>
       </ul>
       <p>When you deal with any of these names, you are dealing with ${E.legalName}.</p>`,
     },

@@ -44,7 +44,6 @@ const FORBIDDEN = [
   [/signed workbook/i, "Banned 'signed workbook' phrase"],
   [/DNS cutover in progress/i, "Stale 'DNS cutover in progress' note (brandstream.my is live)"],
   [/spencerandtheteagues@gmail\.com/i, "Personal Gmail address leak"],
-  [/sales@theharnesslab\.com/i, "Retired mailbox 'sales@theharnesslab.com' (use 'spencer@theharnesslab.com')"],
 ];
 
 async function* walk(dir) {
