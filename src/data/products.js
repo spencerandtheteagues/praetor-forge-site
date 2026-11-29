@@ -211,9 +211,9 @@ export const PRODUCT_SHOWCASES = [
     domain: "brandstream.my",
     href: "https://brandstream.my/",
     status: "Past flagship · Live",
-    placard: "AI social media agency SaaS · Evolved from MyAIMediaMgr",
+    placard: "Seven-day AI social campaigns · Evolved from MyAIMediaMgr",
     lede:
-      "Nine architectural generations took MyAIMediaMgr from an early AI social tool to BrandStreams: coordinated multi-slot campaigns, multi-model brainstorming, a content calendar, an approval queue, and default-deny human-gated publishing.",
+      "Nine architectural generations took MyAIMediaMgr from an early AI social tool to BrandStreams. One short brief becomes a seven-day campaign: 70 different posts, ten a day, each with an AI-written caption and its own image or short vertical video, checked against the brief before scheduling. The owner reviews the week first or approves it once, and each post is set to go out to their own connected Instagram, Facebook, TikTok and LinkedIn accounts.",
     logo: {
       webp: "/products/brandstreams-logo.webp",
       w640: "/products/brandstreams-logo-640.webp",
@@ -237,8 +237,8 @@ export const PRODUCT_SHOWCASES = [
         shots: [
           shot("brandstreams/08-brandstreams-workspace-campaign-board", ...WIDE, "Campaign board", "Coordinated multi-slot campaigns: each slot is generated, scheduled and approved as part of one launch.", "BrandStreams campaign workspace with scheduled campaign slots"),
           shot("brandstreams/11-brandstreams-workspace-ai-brainstorm", ...WIDE, "AI brainstorm", "A multi-model brainstorm for campaign concepts before anything is drafted.", "BrandStreams multi-model AI brainstorm"),
-          shot("brandstreams/13-brandstreams-workspace-calendar", ...WIDE, "Content calendar", "Draft calendar for intended use dates; entries never publish externally on their own.", "BrandStreams draft content calendar"),
-          shot("brandstreams/14-brandstreams-workspace-approval-queue", ...WIDE, "Approval queue", "Every post waits in the approval queue for a person before it can be published.", "BrandStreams content approval queue"),
+          shot("brandstreams/13-brandstreams-workspace-calendar", ...WIDE, "Content calendar", "A content calendar for planning one-off posts alongside the week's campaign.", "BrandStreams draft content calendar"),
+          shot("brandstreams/14-brandstreams-workspace-approval-queue", ...WIDE, "Approval queue", "One-off posts wait in the approval queue for a person before they are scheduled.", "BrandStreams content approval queue"),
         ],
       },
     ],

@@ -40,7 +40,7 @@ export function Buyer() {
             Live now: Title-Desk, Artificial Landman, and AI Landman automate mineral title work.
           </p>
           <p>
-            Also shipped: BrandStreams for social publishing, APEX.BUILD for building
+            Also shipped: BrandStreams for week-long AI social campaigns, APEX.BUILD for building
             software in the cloud, and Wealth &amp; Powers OS for investor research
             across stocks, crypto, precious metals, and real estate.
           </p>
