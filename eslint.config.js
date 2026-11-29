@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default [
-  { ignores: ['dist', 'public/voice/**'] },
+  { ignores: ['dist', 'public/voice/**', 'public/analytics.js', 'analytics-source/**'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {

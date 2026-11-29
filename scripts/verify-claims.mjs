@@ -67,7 +67,7 @@ for await (const file of walk(distDir)) {
   const rel = relative(distDir, file);
   if (!TEXT_EXT.has(extname(file))) continue;
   const rawContent = await readFile(file, "utf8");
-  const content = rawContent.replace(ALLOWED_TITLEDESK_IDENTIFIERS, "__ALLOWED_ASSET_ID__");
+  const content = rawContent.replace(ALLOWED_TITLEDESK_IDENTIFIERS, "__ALLOWED_ASSET_ID__").replace(/"titledesk-(?:web|desktop)"/g, "__ANALYTICS_SITE_ID__");
   for (const [pattern, reason] of FORBIDDEN) {
     const match = content.match(pattern);
     if (match) {

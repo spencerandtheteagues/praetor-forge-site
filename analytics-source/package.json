@@ -1,0 +1,14 @@
+{
+  "name": "harnesslab-site-analytics",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test privacy.test.mjs",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "posthog-js": "1.455.4",
+    "posthog-node": "6.2.0"
+  }
+}

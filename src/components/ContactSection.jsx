@@ -236,6 +236,7 @@ export default function ContactSection({ heading = "h2" }) {
       return;
     }
     if (res.ok && body?.ok === true) {
+      window.HarnessAnalytics?.capture('contact_submitted');
       setStatus("sent");
       return;
     }
