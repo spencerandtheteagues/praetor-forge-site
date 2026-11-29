@@ -27,7 +27,7 @@ if (!window.HarnessAnalytics) {
     if(!enabled()) return;
     try {
       if(controls.identity) posthog.identify(controls.identity);
-      else if(controls.identityKnown && posthog.get_property('$user_id')) posthog.reset();
+      else if(controls.identityKnown && posthog.get_property('$user_id')) { posthog.reset();posthog.opt_in_capturing({captureEventName:false}); }
       posthog.register(context());
     } catch { /* analytics cannot interrupt authentication */ }
   };
@@ -47,7 +47,7 @@ if (!window.HarnessAnalytics) {
       controls.identity=id;controls.identityKnown=true;controls.internalAccount=properties.is_internal===true;
       applyIdentity();updateReplay();
     },
-    reset() { controls.identity=null;controls.identityKnown=true;controls.internalAccount=false; if(enabled()) { try { posthog.reset();posthog.register(context()); } catch {} } updateReplay(); },
+    reset() { controls.identity=null;controls.identityKnown=true;controls.internalAccount=false; if(enabled()) { try { posthog.reset();posthog.opt_in_capturing({captureEventName:false});posthog.register(context()); } catch {} } updateReplay(); },
     capture,
     choices:()=>showChoices(),
     state:()=>({site_id:site?.id,initialized:controls.initialized,consent:controls.consent,is_internal:internal(),is_test:controls.test,replay:controls.replay,version:VERSION}),
@@ -57,7 +57,7 @@ if (!window.HarnessAnalytics) {
 
   function start() {
     if(Date.now()>=CREDIT_CAPTURE_DEADLINE || !site || !controls.config?.token || !controls.config?.host || !controls.consent || privacySignal()) return;
-    if(controls.initialized) { posthog.opt_in_capturing();applyIdentity();updateReplay();return; }
+    if(controls.initialized) { posthog.opt_in_capturing({captureEventName:false});applyIdentity();updateReplay();return; }
     try {
       posthog.init(controls.config.token,{
         api_host:controls.config.host,
@@ -80,7 +80,7 @@ if (!window.HarnessAnalytics) {
           return cleanEvent(event,context(),controls.config.token);
         },
         loaded:()=>{
-          controls.initialized=true;applyIdentity();updateReplay();
+          controls.initialized=true;posthog.opt_in_capturing({captureEventName:false});applyIdentity();updateReplay();
           if(testId) capture('analytics_verification',{verification_id:testId});
         },
       });
