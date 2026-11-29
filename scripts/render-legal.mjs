@@ -106,7 +106,7 @@ function page({ slug, title, crumb, description, intro, sections }) {
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="/services.css">${style}
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<script defer src="/analytics.js?v=2026-11-29.1" data-config="/analytics-config.json" data-harness-analytics></script>
+<script defer src="/analytics.js?v=2026-11-29.2" data-config="/analytics-config.json" data-harness-analytics></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>

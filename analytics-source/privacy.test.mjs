@@ -1,6 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanEvent, safeUrl, safePath, privatePage, attribution } from './privacy.mjs';
+import { cleanEvent, safeUrl, safePath, privatePage, attribution, replayPage, replayAttribute, replayRequest, CUSTOM_EVENTS } from './privacy.mjs';
+
+test('only Title-Desk hosted funnel routes get the replay exception', () => {
+  for (const path of ['/', '/pricing', '/about', '/legal/privacy', '/privacy', '/terms', '/app', '/app/plan', '/app/new', '/checkout', '/upload', '/app/runs/r-123/document-budget']) {
+    assert.equal(replayPage('title-desk.com', path, 'titledesk-web:u-123'), true, path);
+  }
+  for (const host of ['title-desk.com', 'apex-build.dev', 'brandstream.my', 'ailandman.io', 'artificiallandman.io', 'desktop.title-desk.com']) {
+    for (const path of ['/admin', '/app/admin', '/app/editor', '/app/projects/p-123/editor', '/auth/verify', '/app/runs/r-123/workbook', '/terminal', '/ide']) assert.equal(replayPage(host, path), false, `${host}${path}`);
+    if (host !== 'title-desk.com') assert.equal(replayPage(host, '/app'), false);
+  }
+});
+
+test('replay strips page query/hash and drops request bodies, headers and customer attributes', () => {
+  const masked = replayRequest({ name: 'https://title-desk.com/app?p=p-private&token=secret&utm_source=test#private', requestBody: 'deed', responseBody: 'legal', requestHeaders: { authorization: 'Bearer secret' } });
+  assert.equal(masked.name, 'https://title-desk.com/app');
+  assert.ok(!JSON.stringify(masked).match(/secret|deed|legal|private|authorization/));
+  for (const name of ['data-csrf', 'data-title', 'href', 'value', 'title', 'aria-label', 'style']) assert.equal(replayAttribute(name, 'customer secret'), '[redacted]');
+  assert.equal(replayAttribute('class', 'ph-no-capture'), 'ph-no-capture');
+});
+
+test('upload properties are typed, closed, and Title-Desk run outcomes cannot come from browser', () => {
+  for (const name of ['upload_started','upload_completed','upload_failed']) assert.ok(CUSTOM_EVENTS.has(name));
+  const ctx = {site_id:'titledesk-web'};
+  for (const name of ['run_started','run_completed','run_failed','payment_succeeded']) assert.equal(cleanEvent({event:name},ctx),null);
+  const event = cleanEvent({event:'upload_failed',properties:{run_type:'hybrid',run_id:'r-123',file_count:2,page_count:1.5,amount_cents:-1,reason:'raw secret error',filename:'deed.pdf'}},ctx);
+  assert.deepEqual(event.properties,{run_type:'hybrid',run_id:'r-123',file_count:2,site_id:'titledesk-web',$geoip_disable:true});
+  assert.ok(cleanEvent({event:'run_started'}, {site_id:'ailandman'}));
+});
 
 test('auth tokens, emails and query strings cannot reach analytics URLs', () => {
   assert.equal(safeUrl('https://title-desk.com/auth/callback?code=secret#token'), 'https://title-desk.com/auth/callback');

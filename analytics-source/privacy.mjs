@@ -1,5 +1,5 @@
 export const CREDIT_CAPTURE_DEADLINE = Date.parse('2027-11-26T00:00:00Z');
-export const VERSION = '2026-11-29.1';
+export const VERSION = '2026-11-29.2';
 export const SITES = Object.freeze({
   'theharnesslab.com': { id: 'harness-lab', name: 'Harness Lab', privacy: '/legal/privacy/' },
   'theharnesslab.dev': { id: 'harness-engineering', name: 'Harness Lab Engineering', privacy: 'https://theharnesslab.com/legal/privacy/' },
@@ -14,6 +14,7 @@ export const SITES = Object.freeze({
 export const CUSTOM_EVENTS = new Set([
   'link_clicked', 'product_opened', 'pricing_opened', 'checkout_started', 'download_clicked',
   'contact_started', 'contact_submitted', 'account_registered', 'account_logged_in', 'email_verified',
+  'upload_started', 'upload_completed', 'upload_failed',
   'build_started', 'build_completed', 'build_failed', 'run_started', 'run_completed', 'run_failed',
   'campaign_created', 'campaign_published', 'generation_started', 'generation_completed', 'generation_failed',
   'analytics_verification', 'analytics_consent_changed',
@@ -22,6 +23,7 @@ const SAFE = new Set([
   'site_id', 'site_domain', 'product', 'environment', 'analytics_version', 'is_internal', 'is_test', 'traffic_type',
   'event_source', 'consent', 'source_path', 'destination_path', 'destination_host', 'product_id', 'plan_id',
   'run_type', 'status', 'reason', 'provider', 'model', 'build_id', 'campaign_id', 'duration_ms', 'verification_id', 'revenue_category',
+  'run_id', 'file_count', 'page_count', 'amount_cents',
   'distinct_id', '$anon_distinct_id', '$browser', '$browser_version', '$os', '$os_version', '$device_type', '$device_id', '$is_identified',
   '$screen_height', '$screen_width', '$viewport_height', '$viewport_width', '$session_id', '$window_id',
   '$lib', '$lib_version', '$insert_id', '$time', '$timezone', '$timezone_offset', '$process_person_profile',
@@ -32,6 +34,26 @@ const SAFE = new Set([
 const URL_KEYS = new Set(['$current_url', '$referrer', '$initial_current_url', '$initial_referrer', '$session_entry_url', '$prev_pageview_pathname', '$pathname']);
 const PRIVATE_PATH = /^\/(?:app|admin|auth|account|dashboard|editor|projects?|runs?|builds?|workspace|settings|billing|sign-in|login|register|signup|reset|verify|thanks|feedback|manage|create[^/]*|grok-imagine|ai-brainstorm|calendar|approval|analytics|library|campaigns|platforms|referrals|help|trial-expired|trial-selection|verify-email|forgot-password|reset-password|checkout[^/]*|ide|spending|import|preview|terminal|files|builder)(?:\/|$)/i;
 export function privatePage(pathname) { return PRIVATE_PATH.test(pathname); }
+
+// This is an exact route exception for the hosted Title-Desk funnel. The shared
+// private-path classifier still redacts identifiers and protects every other site.
+export function replayPage(host, pathname, identity = null) {
+  const publicPage = /^\/(?:$|pricing\/?$|about\/?$|legal(?:\/|$)|privacy(?:\/|$|-policy\/?$)|terms(?:\/|$|-of-service\/?$))/.test(pathname);
+  if (host !== 'title-desk.com') return !identity && publicPage && !privatePage(pathname);
+  return publicPage || /^\/(?:app\/?|app\/(?:new|plan|upload|checkout)\/?|(?:upload|checkout)\/?|app\/projects\/[A-Za-z0-9_-]+\/(?:documents|start|order)|app\/runs\/[A-Za-z0-9_-]+\/(?:agreement|document-budget))$/.test(pathname);
+}
+
+// Text masking alone does not mask data-* attributes, link tokens or titles.
+// Keep only static layout attributes; block customer document panels separately.
+export function replayAttribute(name, value) {
+  if (['class', 'width', 'height', 'role', 'type', 'rel'].includes(name)) return value;
+  return '[redacted]';
+}
+export function replayRequest(request) {
+  return { name: safeUrl(request.name), entryType: request.entryType,
+    startTime: request.startTime, duration: request.duration, endTime: request.endTime,
+    timeOrigin: request.timeOrigin, timestamp: request.timestamp, isInitial: request.isInitial };
+}
 
 export function safePath(pathname) {
   const privateRoute=privatePage(String(pathname));
@@ -60,10 +82,14 @@ export function safeLabel(value) {
 
 export function cleanEvent(event, context, projectToken) {
   if (!event || (event.event[0] !== '$' && !CUSTOM_EVENTS.has(event.event))) return null;
+  if (context.site_id === 'titledesk-web' && /^run_(?:started|completed|failed)$/.test(event.event)) return null;
   // Replay uses its own browser-side privacy controls; never alter replay snapshots here.
-  if (event.event === '$snapshot') return event;
+  if (event.event === '$snapshot') { event.properties = { ...event.properties, ...context }; return event; }
   const props = {};
   for (const [key, value] of Object.entries(event.properties || {})) {
+    if (['file_count', 'page_count', 'amount_cents'].includes(key) && (!Number.isSafeInteger(value) || value < 0)) continue;
+    if (event.event.startsWith('upload_') && key === 'reason' && !['type', 'size', 'network', 'validation', 'unknown'].includes(value)) continue;
+    if (key === 'run_id' && (typeof value !== 'string' || !/^[A-Za-z0-9_-]{1,120}$/.test(value))) continue;
     if (URL_KEYS.has(key)) props[key] = key.endsWith('pathname') ? safePath(value) : safeUrl(value);
     else if (SAFE.has(key) || /^\$web_vitals_[a-zA-Z_]+(?:value|rating|id)$/.test(key)) {
       if (typeof value === 'boolean' || typeof value === 'number') props[key] = value;

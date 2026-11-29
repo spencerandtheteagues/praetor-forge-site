@@ -1,5 +1,5 @@
 import posthog from 'posthog-js';
-import { VERSION, SITES, CUSTOM_EVENTS, privatePage, safePath, safeUrl, cleanEvent, attribution, CREDIT_CAPTURE_DEADLINE } from './privacy.mjs';
+import { VERSION, SITES, CUSTOM_EVENTS, replayPage, replayAttribute, replayRequest, safePath, cleanEvent, attribution, CREDIT_CAPTURE_DEADLINE } from './privacy.mjs';
 
 if (!window.HarnessAnalytics) {
   const host = location.hostname.replace(/^www\./,'');
@@ -31,7 +31,7 @@ if (!window.HarnessAnalytics) {
       posthog.register(context());
     } catch { /* analytics cannot interrupt authentication */ }
   };
-  const allowedReplay=()=>enabled() && controls.identityKnown && !controls.identity && /^\/(?:$|pricing\/?$|about\/?$|legal(?:\/|$)|privacy(?:\/|$|-policy\/?$)|terms(?:\/|$|-of-service\/?$))/.test(location.pathname) && !privatePage(location.pathname) && !location.search && !location.hash;
+  const allowedReplay=()=>enabled() && controls.identityKnown && replayPage(host,location.pathname,controls.identity);
   const updateReplay=()=>{
     document.body?.classList.toggle('hl-analytics-private', !allowedReplay());
     if(!controls.initialized) return;
@@ -50,14 +50,15 @@ if (!window.HarnessAnalytics) {
     reset() { controls.identity=null;controls.identityKnown=true;controls.internalAccount=false; if(enabled()) { try { posthog.reset();posthog.opt_in_capturing({captureEventName:false});posthog.register(context()); } catch {} } updateReplay(); },
     capture,
     choices:()=>showChoices(),
-    state:()=>({site_id:site?.id,initialized:controls.initialized,consent:controls.consent,is_internal:internal(),is_test:controls.test,replay:controls.replay,version:VERSION}),
+    state:()=>({site_id:site?.id,initialized:controls.initialized,consent:controls.consent,identity:controls.identity,auth_notice:controls.config?.auth_notice,is_internal:internal(),is_test:controls.test,replay:controls.replay,version:VERSION}),
   };
   window.HarnessAnalytics=api;
   window.dispatchEvent(new Event('harness:analytics-ready'));
 
+  const started=()=>window.dispatchEvent(new Event('harness:analytics-started'));
   function start() {
     if(Date.now()>=CREDIT_CAPTURE_DEADLINE || !site || !controls.config?.token || !controls.config?.host || !controls.consent || privacySignal()) return;
-    if(controls.initialized) { posthog.opt_in_capturing({captureEventName:false});applyIdentity();updateReplay();return; }
+    if(controls.initialized) { posthog.opt_in_capturing({captureEventName:false});applyIdentity();updateReplay();started();return; }
     try {
       posthog.init(controls.config.token,{
         api_host:controls.config.host,
@@ -69,10 +70,10 @@ if (!window.HarnessAnalytics) {
         capture_performance:{web_vitals:true,network_timing:false},
         capture_heatmaps:false, capture_dead_clicks:false,
         disable_session_recording:true,enable_recording_console_log:false,
-        session_recording:{maskAllInputs:true,maskTextSelector:'*',blockSelector:'body.hl-analytics-private, .ph-no-capture, input, textarea, select, [contenteditable], iframe, canvas, img, video, audio, .monaco-editor, .xterm',recordCrossOriginIframes:false,recordCanvas:false,collectFonts:false},
+        session_recording:{maskAllInputs:true,maskTextSelector:'*',blockSelector:'body.hl-analytics-private, .ph-no-capture, input, textarea, select, [contenteditable], iframe, canvas, img, video, audio, .monaco-editor, .xterm',recordCrossOriginIframes:false,recordCanvas:false,collectFonts:false,recordHeaders:false,recordBody:false,captureJsonLd:false,maskAttributeFn:replayAttribute,maskCapturedNetworkRequestFn:replayRequest},
         persistence:'localStorage+cookie',cross_subdomain_cookie:false,secure_cookie:true,
         respect_dnt:true,disable_surveys:true,disable_external_dependency_loading:false,
-        save_referrer:false,save_campaign_params:false,
+        save_referrer:true,save_campaign_params:true,
         tracing_headers:[location.hostname],
         before_send:event=>{
           if(!controls.consent || privacySignal() || Date.now()>=CREDIT_CAPTURE_DEADLINE) return null;
@@ -82,23 +83,28 @@ if (!window.HarnessAnalytics) {
         loaded:()=>{
           controls.initialized=true;posthog.opt_in_capturing({captureEventName:false});applyIdentity();updateReplay();
           if(testId) capture('analytics_verification',{verification_id:testId});
+          started();
         },
       });
       controls.initialized=true;
-      applyIdentity();updateReplay();
+      applyIdentity();updateReplay();started();
     } catch { console.warn('Optional site analytics could not initialize.'); }
   }
   function saveChoice(allow) {
     controls.consent=allow && !privacySignal();
     document.cookie=`hl_analytics_consent=${controls.consent?'allow':'deny'}; Path=/; Max-Age=15552000; SameSite=Lax; Secure`;
-    if(controls.consent) start();
+    if(controls.consent) {
+      start();
+      // Refresh optional test/internal labels when consent follows the first config load.
+      if(controls.config) fetch(configUrl,{credentials:'same-origin',cache:'no-store',headers:{'X-Harness-Analytics-Test':String(controls.test),'X-Harness-Analytics-Internal':String(controls.internalOverride)}}).catch(()=>{});
+    }
     else if(controls.initialized) { try { posthog.stopSessionRecording();posthog.opt_out_capturing({clear_persistence:true});controls.replay=false; } catch {} }
     document.getElementById('hl-analytics-choice')?.remove();
   }
   function showChoices() {
     if(!site || document.getElementById('hl-analytics-choice')) return;
     const box=document.createElement('section');box.id='hl-analytics-choice';box.className='hl-analytics-choice ph-no-capture';box.setAttribute('role','region');box.setAttribute('aria-label','Optional analytics');
-    const p=document.createElement('p');p.textContent=privacySignal()?'Your browser privacy preference is being respected. Optional analytics is off.':'Help us improve this site with optional usage analytics and masked recordings of public pages. Your choice does not affect access.';
+    const p=document.createElement('p');p.textContent=privacySignal()?'Your browser privacy preference is being respected. Optional analytics is off.':`Help us improve this site with optional usage analytics and masked recordings of public pages${site.id==='titledesk-web'?' and hosted run setup and checkout pages':''}. Your choice does not affect access.`;
     const link=document.createElement('a');link.href=site.privacy;link.textContent='Privacy details';
     const actions=document.createElement('div');actions.className='hl-analytics-actions';
     for(const [label,allow] of [['Essential only',false],['Allow analytics',true]]) {
@@ -112,28 +118,28 @@ if (!window.HarnessAnalytics) {
     const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('analytics.css',scriptUrl).href;document.head.append(style);
     const choices=document.createElement('button');choices.type='button';choices.className='hl-analytics-settings ph-no-capture';choices.textContent='Analytics choices';choices.addEventListener('click',showChoices);document.body.append(choices);
     document.addEventListener('click',e=>{
-      const a=e.target.closest?.('a[href]');if(!a || a.closest('.ph-no-capture')) return;
+      const a=e.target.closest?.('a[href]');if(!a || a.closest('.ph-no-capture') || (site.id==='titledesk-web' && a.hasAttribute('data-analytics-checkout'))) return;
       let to;try{to=new URL(a.href,location.href);}catch{return;}
       if(!['https:','http:'].includes(to.protocol)) {if(to.protocol==='mailto:')capture('contact_started',{source_path:safePath(location.pathname)});return;}
       const properties={source_path:safePath(location.pathname),destination_host:to.hostname,destination_path:safePath(to.pathname)};
       const other=SITES[to.hostname.replace(/^www\./,'')];
       if(other && to.hostname!==location.hostname) capture('product_opened',{...properties,product_id:other.id});
       else if(/\.(?:dmg|exe|msi|AppImage|deb|zip)$/i.test(to.pathname) || a.hasAttribute('download')) capture('download_clicked',properties);
-      else if(/pricing|plans-pricing/.test(to.pathname)) capture('pricing_opened',properties);
-      else if(to.hostname==='checkout.stripe.com' || /checkout|subscribe/.test(to.pathname)) capture('checkout_started',properties);
+      else if(/pricing|plans-pricing/.test(to.pathname)) { if(site.id!=='titledesk-web') capture('pricing_opened',properties); }
+      else if(to.hostname==='checkout.stripe.com' || /checkout|subscribe/.test(to.pathname)) { if(site.id!=='titledesk-web') capture('checkout_started',properties); }
       else capture('link_clicked',properties);
     },{capture:true});
     // Block the recorder before a framework changes route content, then reconsider after the transition.
     for(const method of ['pushState','replaceState']) {
       const original=history[method];history[method]=function(...args){
-        if(args[2]) {try{const u=new URL(args[2],location.href);if(privatePage(u.pathname)||u.search||u.hash){document.body.classList.add('hl-analytics-private');if(controls.replay){posthog.stopSessionRecording();controls.replay=false;}}}catch{}}
+        if(args[2]) {try{const u=new URL(args[2],location.href);if(!replayPage(host,u.pathname,controls.identity)){document.body.classList.add('hl-analytics-private');if(controls.replay){posthog.stopSessionRecording();controls.replay=false;}}}catch{}}
         const result=original.apply(this,args);queueMicrotask(updateReplay);return result;
       };
     }
     addEventListener('popstate',updateReplay);addEventListener('hashchange',updateReplay);
     controls.consent=cookieChoice()==='allow' && !privacySignal();
     if(!cookieChoice()) showChoices();
-    fetch(configUrl,{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(config=>{
+    fetch(configUrl,{credentials:'same-origin',cache:'no-store',headers:controls.consent?{'X-Harness-Analytics-Test':String(controls.test),'X-Harness-Analytics-Internal':String(controls.internalOverride)}:{}}).then(r=>r.ok?r.json():null).then(config=>{
       if(!config) return;
       const u=new URL(config.host);if(u.protocol!=='https:')return;
       controls.config=config;
