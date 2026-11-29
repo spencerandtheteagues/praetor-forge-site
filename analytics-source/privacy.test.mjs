@@ -30,3 +30,10 @@ test('attribution preserves campaign tags and domain only without authentication
   assert.deepEqual(attribution('https://brandstream.my/?utm_source=newsletter&utm_medium=email&token=private', 'https://example.com/customer/name?secret=private'),{utm_source:'newsletter',utm_medium:'email',$referring_domain:'example.com'});
   assert.deepEqual(attribution('https://brandstream.my/?utm_campaign=person%40example.com',''),{});
 });
+test('SDK ingestion retains the trusted public project token without accepting caller tokens',()=>{
+  const expected='phc_public_capture_fixture';
+  const e=cleanEvent({event:'$pageview',properties:{token:'private-caller-token',email:'secret@example.com'}},{site_id:'titledesk-web'},expected);
+  assert.equal(e.properties.token,expected);
+  assert.ok(!JSON.stringify(e).includes('private-caller-token'));
+  assert.ok(!JSON.stringify(e).includes('secret@example.com'));
+});

@@ -58,7 +58,7 @@ export function safeLabel(value) {
   return s.replace(/[^a-zA-Z0-9 ._:/-]/g, '_').slice(0,120);
 }
 
-export function cleanEvent(event, context) {
+export function cleanEvent(event, context, projectToken) {
   if (!event || (event.event[0] !== '$' && !CUSTOM_EVENTS.has(event.event))) return null;
   // Replay uses its own browser-side privacy controls; never alter replay snapshots here.
   if (event.event === '$snapshot') return event;
@@ -82,6 +82,7 @@ export function cleanEvent(event, context) {
   }
   // Never allow user-provided event properties to override the deployment and traffic labels.
   event.properties = { ...props, ...context, $geoip_disable: true };
+  if(typeof projectToken==='string' && /^phc_[A-Za-z0-9_-]{10,200}$/.test(projectToken)) event.properties.token=projectToken;
   delete event.$set; delete event.$set_once;
   return event;
 }

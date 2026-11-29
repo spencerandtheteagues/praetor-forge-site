@@ -77,7 +77,7 @@ if (!window.HarnessAnalytics) {
         before_send:event=>{
           if(!controls.consent || privacySignal() || Date.now()>=CREDIT_CAPTURE_DEADLINE) return null;
           if(event.event==='$snapshot' && !allowedReplay()) return null;
-          return cleanEvent(event,context());
+          return cleanEvent(event,context(),controls.config.token);
         },
         loaded:()=>{
           controls.initialized=true;applyIdentity();updateReplay();
