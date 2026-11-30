@@ -1,6 +1,6 @@
 # The Harness Lab
 
-> The Harness Lab (https://theharnesslab.com/) is a software company. Spencer Teague, a self-taught software engineer in San Angelo, Texas, finds a job in any industry that can be automated, then builds software that does it better, cheaper and faster than a person. Live now: Title-Desk, Artificial Landman, and AI Landman automate mineral title work. Also shipped: BrandStreams, APEX.BUILD, and Wealth & Powers OS. Every customer of a product uses the same software, paid per run or by subscription. The Harness Lab LLC owns the code and IP.
+> The Harness Lab (https://theharnesslab.com/) is a software company and an approved member of the NVIDIA Inception program. Spencer Teague, a self-taught software engineer in San Angelo, Texas, finds a job in any industry that can be automated, then builds software that does it better, cheaper and faster than a person. Live now: Title-Desk, Artificial Landman, and AI Landman automate mineral title work. Also shipped: BrandStreams, APEX.BUILD, and Wealth & Powers OS. Every customer of a product uses the same software, paid per run or by subscription. The Harness Lab LLC owns the code and IP.
 
 White Carrara marble with gold circuit wires marks the company site (`theharnesslab.com`). Black marble marks the engineering foundry (`theharnesslab.dev`), where state machines, verification benches, and commit-level provenance are published.
 
