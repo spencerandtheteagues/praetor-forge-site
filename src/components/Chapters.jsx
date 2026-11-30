@@ -397,7 +397,7 @@ export function Footer({ contact = false }) {
         <span>
           © 2026 {LEGAL_NAME}, a Texas limited liability company · Texas SOS File No. {SOS_FILE_NO}
         </span>
-        <span>Software company · Any industry</span>
+        <span>Software company · Member, NVIDIA Inception Program · Any industry</span>
         <span>Title-Desk · AI Landman · Artificial Landman · BrandStreams · APEX.BUILD</span>
       </div>
       <nav className="container footer-legal" aria-label="Legal">

@@ -46,7 +46,7 @@ export default function Hero() {
 
           <div className="hero-manifesto">
             <p className="hero-what-kicker inscription">
-              Software products · Any industry · San Angelo
+              Software products · Any industry · San Angelo · NVIDIA Inception Member
             </p>
             <p className="hero-lede">
               The Harness Lab is a software company. Spencer Teague, a self-taught
