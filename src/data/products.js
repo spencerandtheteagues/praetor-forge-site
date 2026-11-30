@@ -213,7 +213,7 @@ export const PRODUCT_SHOWCASES = [
     status: "Past flagship · Live",
     placard: "Seven-day AI social campaigns · Evolved from MyAIMediaMgr",
     lede:
-      "Nine architectural generations took MyAIMediaMgr from an early AI social tool to BrandStreams. One short brief becomes a seven-day campaign: 70 different posts, ten a day, each with an AI-written caption and its own image or short vertical video, checked against the brief before scheduling. The owner reviews the week first or approves it once, and each post is set to go out to their own connected Instagram, Facebook, TikTok and LinkedIn accounts.",
+      "Nine architectural generations took MyAIMediaMgr from an early AI social tool to BrandStreams. One short brief becomes a seven-day campaign of up to three posts a day, each a complete post — an AI-written caption, an image and a short vertical video — checked against the brief before scheduling. The owner reviews the week first or approves it once, and each post goes out at the same moment to their own connected accounts on up to 12 networks, from Instagram, TikTok and YouTube to Pinterest, Reddit and Google Business Profile, with engagement and follower counts reported back.",
     logo: {
       webp: "/products/brandstreams-logo.webp",
       w640: "/products/brandstreams-logo-640.webp",

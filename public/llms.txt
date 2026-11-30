@@ -10,7 +10,7 @@ White Carrara marble with gold circuit wires marks the company site (`theharness
 - [Title-Desk Agent](https://desktop.title-desk.com/): The Title-Desk desktop app, sold by subscription. The same software as Title-Desk.
 - [AI Landman](https://ailandman.io/): Hosted landman title product on the same platform.
 - [Artificial Landman](https://artificiallandman.io/): Hosted Texas mineral title examination for land teams, brokerages and operators.
-- [BrandStreams](https://brandstream.my/): Earlier product. AI social media campaigns evolved from MyAIMediaMgr: one short brief becomes a seven-day campaign of 70 different AI-made posts.
+- [BrandStreams](https://brandstream.my/): Earlier product. AI social media campaigns evolved from MyAIMediaMgr: one short brief becomes a seven-day campaign of up to three AI-made posts a day (caption, image and short video), sent to up to 12 connected networks.
 - [APEX.BUILD](https://apex-build.dev/): Earlier product. Multi-AI cloud development platform.
 
 ## Product notes on this site
