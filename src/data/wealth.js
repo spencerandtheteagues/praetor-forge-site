@@ -14,25 +14,6 @@ const shot = (n, height, fullHeight, extra) => ({
   ...extra,
 });
 
-export const JAYSON = {
-  name: "Jayson Powers",
-  role: "Private investor · Missouri",
-  portrait: {
-    src: "/case-studies/jayson/jayson-powers.webp",
-    fallback: "/case-studies/jayson/jayson-powers.jpg",
-    width: 714,
-    height: 719,
-  },
-  // Verbatim from the August review. One clause about trading results is
-  // omitted (marked with an ellipsis and bracket) because we don't publish
-  // performance claims; nothing else is reworded.
-  quote: [
-    "I\u2019ve been investing for over 20 years and I\u2019ve never had a single tool that puts this much firepower in one place. The Wealth & Powers OS does things I genuinely didn\u2019t think were possible. \u2026 [W]hat sold me is that I could see exactly why every trade was proposed and approve it before a dollar moved.",
-    "The research engine goes deeper than analysts I\u2019ve paid for, and Item Search tracked down something I\u2019d been hunting for months in under ten minutes. Spencer built and installed the whole system in a single session; when I hit a snag during setup, he had it fixed before I finished explaining it.",
-    "Fast, sharp, and it works exactly the way he said it would. Five stars \u2014 and I\u2019d give ten if the scale went that high.",
-  ],
-};
-
 export const WEALTH_GROUPS = [
   {
     id: "command",

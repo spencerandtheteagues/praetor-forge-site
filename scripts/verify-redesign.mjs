@@ -85,10 +85,9 @@ try {
     "Title-Desk",
     "Title-Desk Agent",
     "AI Landman",
-    "Jayson Powers",
     "BrandStreams",
     "APEX.BUILD",
-    "completely self-taught",
+    "We build the product.",
     "607-364-7772",
     "spencer@theharnesslab.com",
     "The Harness Lab is a software company.",
@@ -273,7 +272,7 @@ try {
 
   await page.goto(`${base}/contact/`, { waitUntil: "networkidle" });
   await page
-    .getByRole("button", { name: "Send to Spencer" })
+    .getByRole("button", { name: "Send to The Harness Lab" })
     .click();
   assert.equal(submissions.length, 0, "Empty form must not submit");
   await page.getByLabel("Your name", { exact: true }).fill("Preview Test");
@@ -283,10 +282,10 @@ try {
     .getByLabel("Your question")
     .fill("Automate document intake and prepare a report for review.");
   await page
-    .getByRole("button", { name: "Send to Spencer" })
+    .getByRole("button", { name: "Send to The Harness Lab" })
     .click();
   await page
-    .getByRole("heading", { name: "Spencer has your question." })
+    .getByRole("heading", { name: "We have your question." })
     .waitFor();
   assert.equal(submissions.length, 1);
   assert.equal(submissions[0].email, "preview@example.com");
@@ -298,7 +297,7 @@ try {
     .getByLabel("Your question")
     .fill("Preserve this enquiry if delivery fails.");
   await page
-    .getByRole("button", { name: "Send to Spencer" })
+    .getByRole("button", { name: "Send to The Harness Lab" })
     .click();
   await page.getByRole("alert").waitFor();
   assert.equal(

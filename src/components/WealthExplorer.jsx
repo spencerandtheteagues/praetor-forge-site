@@ -1,5 +1,5 @@
 import Explorer from "./Explorer.jsx";
-import { ChapterHead, Picture } from "./ui.jsx";
+import { ChapterHead } from "./ui.jsx";
 import { TelemetryBadge } from "./Showcase.jsx";
 
 const WEALTH_TELEMETRY = [
@@ -8,7 +8,7 @@ const WEALTH_TELEMETRY = [
   ["10", "Investor surfaces"],
   ["Single Session", "Built & installed"],
 ];
-import { JAYSON, WEALTH_GROUPS, WEALTH_SCREENS } from "../data/wealth.js";
+import { WEALTH_GROUPS, WEALTH_SCREENS } from "../data/wealth.js";
 
 // Risk-envelope dial geometry (pure math, identical on server and client).
 const CX = 120;
@@ -90,7 +90,7 @@ function RiskDial() {
 
 const renderExtra = (group) => (group.id === "midas" ? <RiskDial /> : null);
 
-/** Chapter V — Wealth & Powers OS client build + Jayson Powers testimony. No props. */
+/** Chapter V — Wealth & Powers OS, earlier software. No props. */
 export default function WealthExplorer() {
   return (
     <section
@@ -98,24 +98,23 @@ export default function WealthExplorer() {
       className="section explorer-section explorer-section--wealth"
       aria-labelledby="case-study-title"
     >
-      <span id="reviews" className="anchor-alias" aria-hidden="true" />
       <div className="container">
         <ChapterHead
           numeral="V"
           eyebrow="Other software · Wealth & Powers OS"
           title={
             <>
-              Wealth &amp; Powers OS. <em>Other software Spencer wrote.</em>
+              Wealth &amp; Powers OS. <em>Other software we built.</em>
             </>
           }
           id="case-study-title"
         >
           <p>
-            Wealth &amp; Powers OS is investor software Spencer Teague wrote, covering
+            Wealth &amp; Powers OS is investor software The Harness Lab built, covering
             stocks, crypto, precious metals and real estate. Several agents work in
             parallel, a second model audits each finding, and a person approves every
             trade. It is earlier software, separate from Title-Desk, AI Landman and
-            Artificial Landman. Jayson Powers, a private investor in Missouri, reviewed it.
+            Artificial Landman.
           </p>
           <TelemetryBadge items={WEALTH_TELEMETRY} label="Wealth & Powers OS build telemetry" />
         </ChapterHead>
@@ -130,31 +129,6 @@ export default function WealthExplorer() {
           renderGroupExtra={renderExtra}
         />
 
-        <figure className="testimony">
-          <div className="testimony-portrait">
-            <Picture
-              webp={JAYSON.portrait.src}
-              fallback={JAYSON.portrait.fallback}
-              alt="Portrait of Jayson Powers"
-              width={JAYSON.portrait.width}
-              height={JAYSON.portrait.height}
-            />
-          </div>
-          <blockquote className="testimony-quote">
-            {JAYSON.quote.map((para, i) => (
-              <p key={i}>
-                {i === 0 ? "\u201c" : ""}
-                {para}
-                {i === JAYSON.quote.length - 1 ? "\u201d" : ""}
-              </p>
-            ))}
-          </blockquote>
-          <figcaption className="testimony-cite">
-            <strong>{JAYSON.name}</strong>
-            <span>{JAYSON.role}</span>
-            <span className="mono">Five-star review</span>
-          </figcaption>
-        </figure>
       </div>
     </section>
   );

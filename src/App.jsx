@@ -11,7 +11,7 @@ import WealthExplorer from "./components/WealthExplorer.jsx";
 import LandingGallery from "./components/LandingGallery.jsx";
 import ContactSection from "./components/ContactSection.jsx";
 import HarnessConcierge from "./components/HarnessConcierge.jsx";
-import { Capabilities, ClosingQuote, Footer, Founder, Ownership } from "./components/Chapters.jsx";
+import { Capabilities, Footer, Founder, Ownership } from "./components/Chapters.jsx";
 import { IntakeProvider, MotionProvider } from "./lib/providers.jsx";
 
 function isContactPath(pathname) {
@@ -50,7 +50,6 @@ export default function App({ page = "auto" }) {
               <LandingGallery />
               <Ownership />
               <Founder />
-              <ClosingQuote />
             </>
           )}
         </main>

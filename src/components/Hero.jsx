@@ -18,23 +18,29 @@ export default function Hero() {
         <div className="hero-copy">
           <p className="hero-eyebrow">
             <span className="chapter-numeral">I</span>
-            <span>The Harness Lab · Spencer Teague, San Angelo</span>
+            <span>The Harness Lab LLC · Texas software company</span>
           </p>
           <h1 id="hero-title" className="hero-headline">
             <span className="hl-line hl-dare">
               <span className="hl-seg">
-                <Raised>We find the job.</Raised>
+                <Raised>We build AI harnesses</Raised>
               </span>{" "}
               <span className="hl-seg">
-                <Raised>We build it.</Raised>
+                <Raised>that fully automate jobs</Raised>
+              </span>{" "}
+              <span className="hl-seg">
+                <Raised>people still do by hand.</Raised>
               </span>
             </span>{" "}
             <span className="hl-line hl-vow r3d-gold">
               <span className="hl-seg">
-                <Raised>Better and faster.</Raised>
+                <Raised>Faster, cheaper, and better.</Raised>
               </span>
             </span>{" "}
             <span className="hl-line hl-us">
+              <span className="hl-seg">
+                <Raised>Powered by advanced AI models.</Raised>
+              </span>{" "}
               <span className="hl-seg">
                 <Raised>Any industry.</Raised>
               </span>{" "}
@@ -49,10 +55,10 @@ export default function Hero() {
               Software products · Any industry · San Angelo · NVIDIA Inception Member
             </p>
             <p className="hero-lede">
-              The Harness Lab is a software company. Spencer Teague, a self-taught
-              software engineer in San Angelo, Texas, finds a job in any industry that
-              can be automated, then builds software that does it better, cheaper and
-              faster than a person.
+              The Harness Lab is a software company. An AI harness is software that
+              puts advanced AI models to work on one job from start to finish and checks
+              the result. We find jobs people still do by hand, in any industry, and
+              build the harness that does them better, cheaper and faster than a person.
             </p>
             <p className="hero-live">
               Live now: Title-Desk, Artificial Landman, and AI Landman automate mineral title work.
@@ -80,7 +86,7 @@ export default function Hero() {
                 actually holds up.”
               </p>
               <footer className="hero-credo-cite mono">
-                — Spencer Teague · Software engineer · San Angelo, Texas
+                — Spencer Teague · Founder &amp; CEO · The Harness Lab LLC
               </footer>
             </blockquote>
           </div>

@@ -56,7 +56,7 @@ function expectLink(rel, expected) {
 
 const ogTitle = 'Software for Any Industry | The Harness Lab';
 const ogDescription =
-  'Spencer Teague, a self-taught software engineer in San Angelo, Texas, builds software for jobs people still do by hand. Live now: Title-Desk, Artificial Landman, and AI Landman.';
+  'The Harness Lab builds software for jobs people still do by hand. Live now: Title-Desk, Artificial Landman, and AI Landman.';
 const twitterDescription =
   'The Harness Lab sells software products. Live now, Title-Desk, Artificial Landman, and AI Landman automate mineral title work. Also shipped: BrandStreams, APEX.BUILD, and Wealth and Powers OS.';
 const cardAlt = 'The Harness Lab copper and marble winged medallion on black';

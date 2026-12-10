@@ -14,7 +14,7 @@ const NAV = [
   { href: "#case-study", numeral: "V", label: "Wealth OS", ids: ["case-study"] },
   { href: "#landing-gallery", numeral: "VI", label: "Earlier sites", ids: ["landing-gallery"] },
   { href: "#capabilities", numeral: "VII", label: "The software", ids: ["ownership", "capabilities"] },
-  { href: "#about", numeral: "VII·C", label: "The founder", ids: ["about"] },
+  { href: "#about", numeral: "VII·C", label: "The company", ids: ["about"] },
 ];
 
 export function Brand({ footer = false, contact = false }) {

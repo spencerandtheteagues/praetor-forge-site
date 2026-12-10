@@ -368,19 +368,21 @@
   white-space: nowrap;
 }
 /* cqi is declared on children of the container (never on the container).
-   "CUSTOM SOFTWARE" & "& VERIFIED AI." stack as two monumental ivory lines;
-   "BUILT THE RIGHT WAY." spans the column on one cast-gold line. */
+   The ivory statement stacks as three lines ("WE BUILD AI HARNESSES" /
+   "THAT FULLY AUTOMATE JOBS" / "PEOPLE STILL DO BY HAND."); the cast-gold vow
+   "FASTER, CHEAPER, AND BETTER." spans the column on one line. Each line is one
+   unbreakable segment, sized so the widest one still fits the column. */
 .hero-headline .hl-dare {
-  font-size: 9.1cqi;
-  line-height: 1.03;
+  font-size: 6.15cqi;
+  line-height: 1.05;
 }
 .hero-headline .hl-dare .hl-seg {
   display: block;
 }
 .hero-headline .hl-vow {
-  margin-top: 0.14em;
-  font-size: 7.45cqi;
-  line-height: 1.05;
+  margin-top: 0.2em;
+  font-size: 5.3cqi;
+  line-height: 1.08;
 }
 .hero-headline .hl-us {
   margin-top: 0.72em;
@@ -393,13 +395,13 @@
 }
 @container (max-width: 520px) {
   .hero-headline .hl-dare {
-    font-size: 8.8cqi;
-    line-height: 1.1;
+    font-size: 6.05cqi;
+    line-height: 1.12;
   }
   .hero-headline .hl-vow {
-    margin-top: 0.2em;
-    font-size: 7.25cqi;
-    line-height: 1.12;
+    margin-top: 0.24em;
+    font-size: 5.2cqi;
+    line-height: 1.14;
   }
   .hero-headline .hl-us {
     margin-top: 0.8em;

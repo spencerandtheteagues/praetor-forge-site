@@ -679,47 +679,6 @@
   font-size: var(--step-meta);
 }
 
-/* --- Closing pull-quote --------------------------------------------------- */
-.closing-quote {
-  padding-block: clamp(28px, 4vw, 64px) 0;
-}
-.closing-quote-figure {
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  margin: 0 auto;
-  max-width: 60rem;
-  padding: clamp(20px, 2.6vw, 36px);
-  border-block: 1px solid var(--hair);
-  text-align: center;
-}
-.closing-quote-stars {
-  display: inline-flex;
-  gap: 4px;
-  color: var(--gold-hi);
-}
-.closing-quote-stars svg {
-  width: 18px;
-  height: 18px;
-  fill: currentColor;
-}
-.closing-quote blockquote {
-  margin: 0;
-}
-.closing-quote blockquote p {
-  font-family: var(--font-subhead);
-  font-size: clamp(1.2rem, 1rem + 0.9vw, 1.9rem);
-  font-weight: 600;
-  line-height: 1.35;
-  color: #faf5eb;
-}
-.closing-quote figcaption {
-  color: var(--gold);
-  font-size: var(--step-meta);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 /* --- Responsive ----------------------------------------------------------- */
 @media (max-width: 1180px) {
   .shot-stage {

@@ -41,8 +41,7 @@ export default function MythosExplorer() {
           >
             <p>
               In plain terms: Mythos OS is the internal system that runs the lab. It
-              is not a product for sale. Mythos OS is the command cockpit Spencer
-              Teague engineered to run The
+              is not a product for sale. Mythos OS is the command cockpit we engineered to run The
               Harness Lab 24/7: coordinating Claude, Codex, Gemini, and Ollama across
               workstations and Linux servers with 20,911 knowledge-graph nodes
               and zero silent failures.

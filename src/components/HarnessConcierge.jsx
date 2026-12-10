@@ -251,13 +251,13 @@ export default function HarnessConcierge() {
       },
       contactSales: async () => {
         const href = `mailto:${SALES_EMAIL}?subject=${encodeURIComponent("Product question")}`;
-        pushItem({ kind: "action", text: "Direct email to Spencer Teague", href, linkText: SALES_EMAIL });
+        pushItem({ kind: "action", text: "Direct email to The Harness Lab", href, linkText: SALES_EMAIL });
         try {
           window.location.href = href;
         } catch {
           /* link still visible */
         }
-        return `Opened an email draft to Spencer Teague at ${SALES_EMAIL}.`;
+        return `Opened an email draft to The Harness Lab at ${SALES_EMAIL}.`;
       },
     }),
     [prefill, pushItem],
@@ -434,7 +434,7 @@ export default function HarnessConcierge() {
     <aside
       ref={rootRef}
       className="hl-vc"
-      data-dock={heroInView && !open ? "away" : "in"}
+      data-dock={heroInView && !open ? "hero" : "in"}
       aria-label="The Harness Lab Concierge"
     >
       {!open ? (

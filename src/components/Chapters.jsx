@@ -1,9 +1,8 @@
-import { ArrowRight, ArrowUpRight, Mail, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { ChapterHead, Picture } from "./ui.jsx";
 import Raised from "./Raised.jsx";
 import { Brand } from "./Header.jsx";
 import { BUILT_FOR, DELIVERABLES, ENGAGEMENTS, PROCESS } from "../data/narrative.js";
-import { JAYSON } from "../data/wealth.js";
 import { DEV_URL, PHONE_DISPLAY, PHONE_HREF, SALES_EMAIL, SERVICE_PAGES, SPENCER_EMAIL, LEGAL_NAME, SOS_FILE_NO } from "../data/site.js";
 
 /* ------------------------------------------------------------------------ */
@@ -49,9 +48,7 @@ export function Ownership() {
             }
           >
             <p>
-              The Harness Lab is a software company. Spencer Teague finds a job in any
-              industry that can be automated, then builds software that does it better,
-              cheaper and faster than a person. The Harness Lab LLC owns the code and
+              The Harness Lab is a software company. The company finds a job in any industry that can be automated, then builds software that does it better, cheaper and faster than a person. The Harness Lab LLC owns the code and
               IP. Every customer of a product uses the same software, paid per run or
               by subscription.
             </p>
@@ -202,31 +199,30 @@ export function Founder() {
               srcSet="/spencer-teague-640.webp 640w, /spencer-teague.webp 1024w"
               sizes="(min-width: 1024px) 34vw, 86vw"
               fallback="/spencer-teague.jpg"
-              alt="Spencer Teague, founder and software engineer of The Harness Lab"
+              alt="Spencer Teague, founder and CEO of The Harness Lab"
               width="1024"
               height="1032"
             />
           </div>
-          <figcaption className="mono">Spencer Teague · San Angelo, Texas</figcaption>
+          <figcaption className="mono">Spencer Teague · Founder &amp; CEO</figcaption>
         </figure>
         <div className="founder-copy">
           <p className="chapter-eyebrow">
             <span className="chapter-numeral">VII·C</span>
-            <span>The founder · San Angelo, Texas · Completely self-taught · 3,900+ commits</span>
+            <span>The company · The Harness Lab LLC · Texas · 3,900+ commits</span>
           </p>
           <h2 id="about-title" className="r3d-title">
             <Raised>
-              Hi, I’m Spencer. <span className="gold-3d">I build the product.</span>
+              We are The Harness Lab. <span className="gold-3d">We build the product.</span>
             </Raised>
           </h2>
           <p className="founder-lead">
-            I’m a completely self-taught software engineer. I find a job in an industry
-            that can be automated, then I build the software that does it better,
-            cheaper and faster than a person.
+            We find a job in an industry that can be automated, then we build the
+            software that does it better, cheaper and faster than a person.
           </p>
           <p>
-            I’m Spencer Teague, founder of The Harness Lab, in San Angelo, Texas. The
-            Harness Lab LLC owns the code and IP. Mineral title is one live product
+            The Harness Lab LLC is a Texas software company led by founder and CEO
+            Spencer Teague. The company owns the code and IP. Mineral title is one live product
             line: Title-Desk, Artificial Landman, and AI Landman. Taking Title-Desk
             Agent from an offline desktop workstation to live
             online Texas county runs on Title-Desk, Artificial Landman and AI Landman
@@ -242,11 +238,11 @@ export function Founder() {
           </p>
           <p>
             Every customer of a product uses that same software, paid per run or by
-            subscription. Questions come straight to me at {SPENCER_EMAIL}.
+            subscription. Questions go straight to {SPENCER_EMAIL}.
           </p>
           <div className="founder-signoff">
             <span className="signature">Spencer Teague</span>
-            <span className="mono">Founder · Software engineer</span>
+            <span className="mono">Founder &amp; CEO</span>
           </div>
           <ul className="founder-links">
             <li>
@@ -298,31 +294,6 @@ export function Founder() {
             Explore theharnesslab.dev <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------------ */
-/* One-line client pull-quote echoed right before the close                  */
-/* ------------------------------------------------------------------------ */
-export function ClosingQuote() {
-  return (
-    <section className="closing-quote" aria-label="Review">
-      <div className="container">
-        <figure className="closing-quote-figure">
-          <p className="closing-quote-stars" aria-label="Five out of five stars">
-            {Array.from({ length: 5 }, (_, i) => (
-              <Star key={i} aria-hidden="true" />
-            ))}
-          </p>
-          <blockquote>
-            <p>“Fast, sharp, and it works exactly the way he said it would.”</p>
-          </blockquote>
-          <figcaption className="mono">
-            {JAYSON.name} · {JAYSON.role} · Five-star review
-          </figcaption>
-        </figure>
       </div>
     </section>
   );

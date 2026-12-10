@@ -511,106 +511,6 @@
   background: var(--ember);
 }
 
-/* --- Jayson Powers testimony -------------------------------------------- */
-.testimony {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(22px, 3vw, 48px);
-  margin: clamp(56px, 7vw, 128px) 0 0;
-  padding-top: clamp(32px, 4vw, 64px);
-  border-top: 1px solid var(--hair-soft);
-}
-.testimony-portrait {
-  position: relative;
-  width: clamp(140px, 16vw, 240px);
-  aspect-ratio: 1;
-  padding: 5px;
-  border-radius: 999px;
-  background: conic-gradient(
-    from 210deg,
-    var(--copper-lo),
-    var(--copper-hot),
-    var(--gold-hi),
-    var(--copper),
-    var(--copper-lo),
-    var(--copper-hot),
-    var(--copper-lo)
-  );
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.9),
-    0 30px 80px -30px rgba(255, 138, 61, 0.55);
-}
-.testimony-portrait::after {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border-radius: 999px;
-  box-shadow:
-    inset 0 0 0 1px rgba(0, 0, 0, 0.6),
-    inset 0 0 24px rgba(0, 0, 0, 0.45);
-  pointer-events: none;
-}
-.testimony-portrait picture,
-.testimony-portrait img {
-  width: 100%;
-  height: 100%;
-  border-radius: 999px;
-  object-fit: cover;
-}
-.testimony-quote {
-  display: grid;
-  gap: 1em;
-  max-width: var(--read);
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.1rem, 0.98rem + 0.55vw, 1.55rem);
-  line-height: 1.5;
-  color: var(--ivory);
-}
-.testimony-quote p:last-child {
-  color: var(--gold-hi);
-  font-style: italic;
-}
-.testimony-cite {
-  display: grid;
-  gap: 4px;
-}
-.testimony-cite strong {
-  font-family: var(--font-inscription);
-  font-size: var(--step-small);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold-hi);
-}
-.testimony-cite span {
-  color: var(--limestone);
-  font-size: var(--step-small);
-}
-.testimony-cite .mono {
-  color: var(--copper-hot);
-  font-size: var(--step-meta);
-}
-@media (min-width: 900px) {
-  .testimony {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "portrait quote"
-      "portrait cite";
-    align-items: start;
-  }
-  .testimony-portrait {
-    grid-area: portrait;
-  }
-  .testimony-quote {
-    grid-area: quote;
-  }
-  .testimony-cite {
-    grid-area: cite;
-  }
-}
-
 /* --- Motion respect ------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
   .risk-dial-needle {
@@ -696,21 +596,6 @@
   fill: #c4a36b;
   stroke: #f6de9c;
 }
-.testimony {
-  padding: clamp(24px, 4vw, 64px);
-  border: 1px solid var(--hair);
-  background:
-    radial-gradient(ellipse at 0% 0%, rgba(200, 102, 46, 0.1), transparent 65%),
-    #060606;
-  box-shadow: inset 0 1px rgba(246, 222, 156, 0.12);
-}
-.testimony-quote {
-  font-variation-settings: "opsz" 8;
-  font-weight: 500;
-}
-.testimony-portrait {
-  padding: 2px;
-}
 @media (min-width: 1800px) {
   .explorer-panel {
     grid-template-columns: minmax(0, 1fr) minmax(20rem, 29rem);
@@ -740,8 +625,5 @@
   }
   .explorer-rail {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .testimony {
-    gap: 24px;
   }
 }

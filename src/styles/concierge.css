@@ -12,9 +12,18 @@
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
-.hl-vc[data-dock="away"] .hl-vc-fab {
-  visibility: hidden;
-  pointer-events: none;
+/* The launcher is on screen from the first paint. While the first chapter is in
+   view (data-dock="hero") there is room beside it, so on wide screens it opens
+   into a labelled pill; further down it is the compact portrait button the page
+   margins were cut for. A gold halo breathes around it in both states. */
+@keyframes hl-vc-halo {
+  0% {
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.85), 0 0 30px rgba(217, 168, 78, 0.34), 0 0 0 0 rgba(246, 222, 156, 0.62);
+  }
+  62%,
+  100% {
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.85), 0 0 30px rgba(217, 168, 78, 0.34), 0 0 0 18px rgba(246, 222, 156, 0);
+  }
 }
 
 .hl-vc-fab {
@@ -25,10 +34,11 @@
   height: 62px;
   padding: 5px;
   border-radius: 999px;
-  border: 1px solid rgba(217, 168, 78, 0.62);
+  border: 1.5px solid rgba(246, 222, 156, 0.86);
   background: linear-gradient(155deg, rgba(22, 18, 12, 0.96) 0%, rgba(5, 5, 6, 0.98) 100%);
   color: #ede6d8;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.85), 0 0 26px rgba(217, 168, 78, 0.22);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.85), 0 0 30px rgba(217, 168, 78, 0.34);
+  animation: hl-vc-halo 2.6s ease-out 1.2s infinite;
   cursor: pointer;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   -webkit-backdrop-filter: blur(12px);
@@ -36,6 +46,7 @@
 }
 
 .hl-vc-fab:hover {
+  animation: none;
   transform: translateY(-2px);
   border-color: var(--hl-vc-gold-hi);
   box-shadow: 0 24px 56px rgba(0, 0, 0, 0.9), 0 0 34px rgba(246, 222, 156, 0.34);
@@ -81,6 +92,30 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+@media (min-width: 801px) {
+  .hl-vc[data-dock="hero"] .hl-vc-fab {
+    width: auto;
+    height: 72px;
+    padding: 6px 26px 6px 6px;
+    gap: 14px;
+  }
+  .hl-vc[data-dock="hero"] .hl-vc-fab-avatar {
+    width: 58px;
+    height: 58px;
+  }
+  .hl-vc[data-dock="hero"] .hl-vc-fab-copy {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    display: grid;
+    gap: 4px;
+    text-align: left;
+  }
 }
 
 .hl-vc-fab-kicker {
@@ -426,8 +461,9 @@
 }
 
 @media (max-width: 800px) {
-  /* The chip is hidden on the hero. Below it, inset the page so the 62px
-     button sits in empty space. vw widths ignore padding, so this is a margin. */
+  /* On the hero the 62px button floats over the corner. Below it, inset the
+     page so the button sits in empty space. vw widths ignore padding, so this
+     is a margin. */
   main > :not(.hero),
   .site-footer {
     margin-left: 16px;
@@ -459,6 +495,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hl-vc-fab {
+    animation: none;
+  }
   .hl-vc-idle {
     display: none;
   }

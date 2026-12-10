@@ -60,8 +60,7 @@ export function RogueAgentsSection() {
               <p>
                 Rogue Agents is the macOS and Linux command center we use to run Claude,
                 Codex, Antigravity and Grok side by side — debating plans, dividing work,
-                cross-checking each other, and reporting back with evidence before
-                Spencer signs off.
+                cross-checking each other, and reporting back with evidence before a person signs off.
               </p>
               <TelemetryBadge items={ROGUE_AGENTS.telemetry} label="Rogue Agents build telemetry" />
             </div>

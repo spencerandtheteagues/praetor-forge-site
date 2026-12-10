@@ -305,7 +305,7 @@ export default function ContactSection({ heading = "h2" }) {
       <div className="container">
         <ChapterHead
           numeral="VII·D"
-          eyebrow="A job to automate · Spencer Teague · San Angelo, Texas"
+          eyebrow="A job to automate · The Harness Lab LLC · Texas"
           id="contact-title"
           heading={heading}
           title={
@@ -316,7 +316,7 @@ export default function ContactSection({ heading = "h2" }) {
         >
           <p>
             The Harness Lab is a software company. Name a job people still do by hand.
-            Spencer replies at {SALES_EMAIL}.
+            We reply from {SALES_EMAIL}.
           </p>
         </ChapterHead>
 
@@ -328,7 +328,7 @@ export default function ContactSection({ heading = "h2" }) {
                   <Check size={28} />
                 </span>
                 <h3 ref={successRef} tabIndex={-1}>
-                  Spencer has your question.
+                  We have your question.
                 </h3>
                 <p>
                   Thanks for the note. We’ll reply to{" "}
@@ -544,11 +544,11 @@ export default function ContactSection({ heading = "h2" }) {
                   </div>
 
                   <button className="button button-gold contact-submit" type="submit" disabled={status === "sending"}>
-                    {status === "sending" ? "Sending your question…" : "Send to Spencer"}
+                    {status === "sending" ? "Sending your question…" : "Send to The Harness Lab"}
                     <ArrowUpRight aria-hidden="true" />
                   </button>
                   <p className="contact-note">
-                    This sends your question to The Harness Lab LLC so Spencer can reply. Please leave out passwords
+                    This sends your question to The Harness Lab LLC so we can reply. Please leave out passwords
                     and confidential records. A message does not buy a product. Title-Desk, Artificial Landman and
                     AI Landman are sold on their own websites. See our <a href="/legal/terms/">Website Terms</a> and{" "}
                     <a href="/legal/privacy/">Privacy Policy</a>.

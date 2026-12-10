@@ -65,7 +65,7 @@ export function HowItWorks() {
           }
         >
           <p>
-            Spencer Teague finds a job in an industry that can be automated, proves
+            The Harness Lab finds a job in an industry that can be automated, proves
             the software on real samples, and sells the product. Customers pay per
             run or by subscription.
           </p>
