@@ -1,13 +1,13 @@
 # The Harness Lab — Products and Engineering Reference
 
-> The Harness Lab (https://theharnesslab.com/) is a software company. Spencer Teague, a self-taught software engineer in San Angelo, Texas, finds a job in any industry that can be automated, then builds software that does it better, cheaper and faster than a person. Live now: Title-Desk, Artificial Landman, and AI Landman automate mineral title work. Also shipped: BrandStreams, APEX.BUILD, and Wealth & Powers OS. Every customer of a product uses the same software, paid per run or by subscription. The Harness Lab LLC owns the code and IP.
+> The Harness Lab (https://theharnesslab.com/) is a software company. The company finds a job in any industry that can be automated, then builds software that does it better, cheaper and faster than a person. Live now: Title-Desk, Artificial Landman, and AI Landman automate mineral title work. Also shipped: BrandStreams, APEX.BUILD, and Wealth & Powers OS. Every customer of a product uses the same software, paid per run or by subscription. The Harness Lab LLC owns the code and IP.
 
 ## 1. Identity, Founder & Contact
 
 - **Organization:** The Harness Lab LLC, a Texas limited liability company (Texas SOS File No. 806765129), doing business as The Harness Lab
 - **Commercial Site (White Carrara Marble Seal):** https://theharnesslab.com/
 - **Engineering R&D Foundry (Black Marble Seal):** https://theharnesslab.dev/
-- **Founder:** Spencer Teague, a self-taught software engineer in San Angelo, Texas. He finds a job in any industry that can be automated, then builds software that does it better, cheaper and faster than a person. Live now: Title-Desk, Artificial Landman, and AI Landman automate mineral title work. 3,900+ authored production commits through November 2026.
+- **Founder and CEO:** Spencer Teague. The company finds a job in any industry that can be automated, then builds software that does it better, cheaper and faster than a person. Live now: Title-Desk, Artificial Landman, and AI Landman automate mineral title work. 3,900+ authored production commits through November 2026.
 - **Founder contact:** `spencer@theharnesslab.com`
 - **Telephone:** `+1-607-364-7772` (`607-364-7772`)
 - **Product question form:** https://theharnesslab.com/contact/ (includes client-side and server-side credential detection and redaction; never send passwords, API keys, or confidential records in a question)
@@ -99,8 +99,6 @@ Off-the-shelf agent frameworks stalled or misreported test state on multi-month 
 - **Case Study:** https://theharnesslab.com/#case-study
 - **Telemetry:** 7,110 authored lines of code · 45 source files · 10 investor surfaces · custom-built and remotely installed in a single session.
 - **Capabilities:** Unified multi-asset investor harness spanning stocks (Yahoo Finance consensus), crypto (three-way CoinGecko, Coinbase, and Kraken divergence checks), precious metals (front-month futures vs. spot basis checks), Real Estate Super Search & URL watcher, marketplace Item Search, dual-audited live research, per-role model routing, and Midas Mode (45-second position re-evaluation inside code-enforced daily-loss pause and drawdown kill-switch envelopes where zero trades execute without Jayson's explicit approval).
-- **Client Review (5 / 5 Stars — Jayson Powers, Private Investor, Missouri):**
-  > "I’ve been investing for over 20 years and I’ve never had a single tool that puts this much firepower in one place. The Wealth & Powers OS does things I genuinely didn’t think were possible. … [W]hat sold me is that I could see exactly why every trade was proposed and approve it before a dollar moved. The research engine goes deeper than analysts I’ve paid for, and Item Search tracked down something I’d been hunting for months in under ten minutes. Spencer built and installed the whole system in a single session; when I hit a snag during setup, he had it fixed before I finished explaining it. Fast, sharp, and it works exactly the way he said it would. Five stars — and I’d give ten if the scale went that high."
 
 ### Additional Entry Surfaces & Commercial Websites (`https://theharnesslab.com/#landing-gallery`)
 - **Spectre:** High-density dark-mode threat-intelligence monitoring console.
@@ -117,7 +115,7 @@ Off-the-shelf agent frameworks stalled or misreported test state on multi-month 
 3. **AI Landman (`https://ailandman.io/`):** Hosted landman title product on the same platform.
 4. **Artificial Landman (`https://artificiallandman.io/`):** Hosted Texas mineral title examination for land teams, brokerages and operators.
 
-Live now: Title-Desk, Artificial Landman, and AI Landman automate mineral title work. Every customer of a product uses the same software. Spencer Teague wrote it. The Harness Lab LLC owns the code and IP.
+Live now: Title-Desk, Artificial Landman, and AI Landman automate mineral title work. Every customer of a product uses the same software. The Harness Lab wrote it. The Harness Lab LLC owns the code and IP.
 
 ### Pages on this site
 - [Landman title software](https://theharnesslab.com/landman-title-workflow-automation/)
@@ -130,7 +128,7 @@ Live now: Title-Desk, Artificial Landman, and AI Landman automate mineral title 
 ## 6. Buyer & Technical FAQ
 
 **Q: Who owns the software?**
-A: Spencer Teague, a self-taught software engineer in San Angelo, Texas, wrote the software. The Harness Lab LLC owns the code and IP. Live now: Title-Desk, Artificial Landman, and AI Landman automate mineral title work. Every customer of a product uses the same software, paid per run or by subscription.
+A: The Harness Lab wrote the software. The Harness Lab LLC owns the code and IP. Live now: Title-Desk, Artificial Landman, and AI Landman automate mineral title work. Every customer of a product uses the same software, paid per run or by subscription.
 
 **Q: How do customers pay, and how do they ask a question?**
 A: The Title-Desk desktop app is sold by subscription. The hosted web app is paid per run. Questions go to spencer@theharnesslab.com or https://theharnesslab.com/contact/. Try Title-Desk at https://title-desk.com/, AI Landman at https://ailandman.io/, and Artificial Landman at https://artificiallandman.io/.
