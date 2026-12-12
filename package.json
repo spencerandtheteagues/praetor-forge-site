@@ -9,7 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "lint": "eslint .",
     "legal": "node scripts/render-legal.mjs",
-    "test": "node scripts/verify-social-card.mjs && node scripts/verify-claims.mjs && node --test intake-worker/test/intake.test.mjs"
+    "test": "node scripts/verify-social-card.mjs && node scripts/verify-claims.mjs && node scripts/verify-season.mjs && node --test intake-worker/test/intake.test.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.0",
