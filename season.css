@@ -1,0 +1,166 @@
+/* Christmas decoration for theharnesslab.com. Loaded only by season.js, and only while the season lasts.
+   Decoration only: it never takes a click, it sits under the masthead and every menu, and it holds still for anyone
+   who has asked for less motion or pressed the page's own "Pause motion". */
+
+/* A string of lights hung from the bottom edge of the masthead. It scrolls away with the page. */
+.season-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  height: 30px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.season-string {
+  flex: none;
+  width: 120px;
+  height: 30px;
+}
+.season-wire {
+  stroke: rgba(217, 168, 78, 0.5);
+  stroke-width: 1.1;
+}
+.season-cap {
+  fill: #a37d37;
+}
+.season-glass,
+.season-glow {
+  animation: season-twinkle 3.8s ease-in-out infinite;
+}
+.season-glow {
+  animation-name: season-halo;
+}
+.season-bulb-a .season-glass,
+.season-bulb-a .season-glow {
+  fill: #f6de9c;
+}
+.season-bulb-b .season-glass,
+.season-bulb-b .season-glow {
+  fill: #e2573a;
+  animation-delay: -0.95s;
+}
+.season-bulb-c .season-glass,
+.season-bulb-c .season-glow {
+  fill: #58b98a;
+  animation-delay: -1.9s;
+}
+.season-bulb-d .season-glass,
+.season-bulb-d .season-glow {
+  fill: #ff8a3d;
+  animation-delay: -2.85s;
+}
+@keyframes season-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes season-halo {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.08;
+  }
+}
+
+/* A light snowfall over the first screen. Each flake is moved by transform only. */
+.season-snow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 39;
+  height: 900px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.season-snow.is-short {
+  height: 190px;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+  mask-image: linear-gradient(#000 45%, transparent);
+}
+.season-flake {
+  position: absolute;
+  top: -10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ede6d8;
+  opacity: 0;
+  animation: season-fall 16s linear infinite;
+  will-change: transform;
+}
+@keyframes season-fall {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.62;
+  }
+  75% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(28px, 880px, 0);
+    opacity: 0;
+  }
+}
+.season-flake:nth-child(1) { left: 3%; animation-duration: 17s; animation-delay: -2s; }
+.season-flake:nth-child(2) { left: 9%; width: 3px; height: 3px; animation-duration: 21s; animation-delay: -11s; }
+.season-flake:nth-child(3) { left: 14%; width: 5px; height: 5px; animation-duration: 14s; animation-delay: -6s; }
+.season-flake:nth-child(4) { left: 20%; animation-duration: 19s; animation-delay: -15s; }
+.season-flake:nth-child(5) { left: 26%; width: 3px; height: 3px; animation-duration: 23s; animation-delay: -4s; }
+.season-flake:nth-child(6) { left: 31%; animation-duration: 16s; animation-delay: -9s; }
+.season-flake:nth-child(7) { left: 37%; width: 5px; height: 5px; animation-duration: 18s; animation-delay: -13s; }
+.season-flake:nth-child(8) { left: 43%; width: 3px; height: 3px; animation-duration: 22s; animation-delay: -1s; }
+.season-flake:nth-child(9) { left: 48%; animation-duration: 15s; animation-delay: -7s; }
+.season-flake:nth-child(10) { left: 54%; width: 3px; height: 3px; animation-duration: 20s; animation-delay: -17s; }
+.season-flake:nth-child(11) { left: 59%; width: 5px; height: 5px; animation-duration: 17s; animation-delay: -10s; }
+.season-flake:nth-child(12) { left: 65%; animation-duration: 24s; animation-delay: -3s; }
+.season-flake:nth-child(13) { left: 70%; width: 3px; height: 3px; animation-duration: 16s; animation-delay: -12s; }
+.season-flake:nth-child(14) { left: 76%; animation-duration: 19s; animation-delay: -8s; }
+.season-flake:nth-child(15) { left: 81%; width: 5px; height: 5px; animation-duration: 21s; animation-delay: -16s; }
+.season-flake:nth-child(16) { left: 87%; width: 3px; height: 3px; animation-duration: 15s; animation-delay: -5s; }
+.season-flake:nth-child(17) { left: 92%; animation-duration: 18s; animation-delay: -14s; }
+.season-flake:nth-child(18) { left: 97%; width: 3px; height: 3px; animation-duration: 22s; animation-delay: -19s; }
+
+/* A phone gets a smaller string and half the flakes. */
+@media (max-width: 760px) {
+  .season-lights {
+    height: 23px;
+  }
+  .season-string {
+    width: 90px;
+    height: 22.5px;
+  }
+  .season-flake:nth-child(even) {
+    display: none;
+  }
+}
+
+/* Resting off screen, and the page's own "Pause motion" button. */
+.season-snow.is-resting .season-flake,
+body:has(.motion-paused) .season-flake,
+body:has(.motion-paused) .season-glass,
+body:has(.motion-paused) .season-glow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-glass,
+  .season-glow {
+    animation: none;
+  }
+  .season-snow {
+    display: none;
+  }
+}
