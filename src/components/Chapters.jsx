@@ -364,6 +364,16 @@ export function Footer({ contact = false }) {
           </ul>
         </div>
       </div>
+      {/* Official artwork, unaltered. NVIDIA: 30px minimum height, clear space on every side, never larger than our own logo.
+          ElevenLabs: the grant asks for this logo and link at the foot of the site for twelve months. */}
+      <div className="container footer-programs" role="group" aria-label="Startup programs">
+        <a className="program-nvidia" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer">
+          <img src="/brand/nvidia-inception-program-badge.svg" alt="Member of the NVIDIA Inception program" width="148" height="64" loading="lazy" decoding="async" />
+        </a>
+        <a className="program-elevenlabs" href="https://elevenlabs.io/startup-grants" target="_blank" rel="noopener noreferrer">
+          <img src="/brand/elevenlabs-grants-white.webp" alt="ElevenLabs Grants" width="204" height="18" loading="lazy" decoding="async" />
+        </a>
+      </div>
       <div className="container footer-bottom">
         <span>
           © 2026 {LEGAL_NAME}, a Texas limited liability company · Texas SOS File No. {SOS_FILE_NO}
@@ -377,6 +387,10 @@ export function Footer({ contact = false }) {
         <a href="/legal/privacy/">Privacy policy</a>
         <a href="/legal/client-terms/">Order terms</a>
       </nav>
+      <p className="container footer-marks">
+        © 2026 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA
+        Corporation in the U.S. and other countries.
+      </p>
     </footer>
   );
 }

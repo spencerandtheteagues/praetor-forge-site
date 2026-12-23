@@ -1959,12 +1959,41 @@ html.motion-ok .escapement-wheel {
 .footer-grid a:hover {
   color: var(--gold-hi);
 }
+.footer-programs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 48px;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.footer-programs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.footer-programs img {
+  display: block;
+  height: auto;
+}
+/* The artwork carries 7.5px of its own empty margin at this size; pull it back so the badge lines up with the text. */
+.program-nvidia img {
+  width: 148px;
+  margin-left: -7.5px;
+}
+.program-elevenlabs img {
+  width: 204px;
+}
+.footer-marks {
+  margin-top: 14px;
+  color: var(--ash);
+  font-size: 0.76rem;
+}
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px 24px;
-  margin-top: clamp(40px, 5vw, 80px);
+  margin-top: clamp(24px, 2.5vw, 36px);
   padding-top: 20px;
   border-top: 1px solid var(--hair-soft);
   color: var(--ash);
